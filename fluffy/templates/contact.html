@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block contents %}
+<div class="container mt-5">
+  <h2>お問い合わせ</h2>
+
+  <form method="post">
+    {% csrf_token %}
+
+    <div class="mb-3">
+      <label>お名前</label>
+      <input type="text" name="name" class="form-control">
+    </div>
+
+    <div class="mb-3">
+      <label>メールアドレス</label>
+      <input type="email" name="email" class="form-control">
+    </div>
+
+    <div class="mb-3">
+      <label>メッセージ</label>
+      <textarea name="message" class="form-control"></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-primary">送信</button>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,88 @@
+{% load static %}
+
+<div class="album py-2 bg-light">
+    <div class="container">
+
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-3">
+
+            {% for record in object_list %}
+            <div class="col">
+                <div class="card shadow-sm">
+
+                    <!-- ✅ 画像 -->
+                    {% if record.image1 %}
+                        <img src="{{ record.image1.url }}"
+                             class="card-img-top"
+                             style="object-fit: cover; height: 225px; width: 100%;">
+                    {% endif %}
+
+                    <div class="card-body">
+                        <p class="card-text">
+                            {{ record.title }}
+                        </p>
+
+                        <!-- ✅ いいね + ボタン類 -->
+                        <div class="d-flex justify-content-between align-items-center mt-2">
+
+                            <!-- ❤️ いいねゾーン -->
+                            <div>
+                                {% if user.is_authenticated %}
+                                <form action="{% url 'fluffy:like_toggle' record.pk %}"
+                                      method="post"
+                                      style="display:inline;">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="next" value="{{ request.path }}">
+
+                                    {% if record.pk in liked_post_ids %}
+                                        <button type="submit" class="btn btn-sm btn-danger">
+                                            ♥ {{ record.like_count }}
+                                        </button>
+                                    {% else %}
+                                        <button type="submit" class="btn btn-sm btn-outline-danger">
+                                            ♡ {{ record.like_count }}
+                                        </button>
+                                    {% endif %}
+                                </form>
+                                {% else %}
+                                    ♥ {{ record.like_count }}
+                                {% endif %}
+                            </div>
+
+                            <!-- 👉 View + カテゴリ -->
+                            <div class="btn-group">
+
+                                <!-- 詳細ページ -->
+                                <button type="button"
+                                        class="btn btn-sm btn-outline-secondary"
+                                        onclick="location.href='{% url 'fluffy:fluffy_detail' record.pk %}'">
+                                    View
+                                </button>
+
+                                <!-- カテゴリページ -->
+                                <button type="button"
+                                        class="btn btn-sm btn-outline-secondary"
+                                        onclick="location.href='{% url 'fluffy:fluffy_cat' category=record.category.id %}'">
+                                    {{ record.category.title }}
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                        <!-- ✅ 投稿者 -->
+                        <div class="mt-2 text-end">
+                            <a href="{% url 'fluffy:user_list' user=record.user.id %}">
+                                <small class="text-muted">{{ record.user.username }}</small>
+                            </a>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+            {% endfor %}
+
+        </div>
+
+    </div>
+</div>

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}マイページ{% endblock %}
+
+{% block contents %}
+<link rel="stylesheet" href="{% static 'fluffy/profile.css' %}">
+
+<div class="container mt-4">
+
+  <!-- プロフィールヘッダー -->
+  <div class="profile-header">
+      {% if request.user.icon %}
+        <img src="{{ request.user.icon.url }}" class="profile-icon">
+      {% endif %}
+
+      <div class="profile-info">
+          <h2>{{ request.user.username }}</h2>
+
+          {% if request.user.bio %}
+            <p class="bio">{{ request.user.bio|linebreaksbr }}</p>
+          {% endif %}
+
+          <div class="profile-stats">
+              <span>投稿 {{ object_list|length }}</span>
+          </div>
+
+          <a href="{% url 'fluffy:mypage_rite' %}" class="edit-btn">
+            プロフィール編集
+          </a>
+      </div>
+  </div>
+
+  <hr>
+
+  <h3 class="post-title">投稿一覧</h3>
+
+  <div class="post-grid">
+    {% for post in posts %}
+    <a href="{% url 'fluffy:fluffy_detail' post.pk %}" class="post-box">
+        <img src="{{ post.image1.url }}" class="grid-img">
+    </a>
+    {% empty %}
+    <p>まだ投稿がありません</p>
+    {% endfor %}
+</div>
+
+{% endblock %}

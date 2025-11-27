@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block title %}Fluffy Gallery{% endblock %}
+
+<!-- ✅ 中央のタイトル・ボタンゾーンは hero に入れる -->
+{% block hero %}
+  {% include "fluffy_title.html" %}
+{% endblock hero %}
+
+{% block contents %}
+
+  <!-- ✅ 投稿一覧 -->
+  {% include "fluffy_list.html" %}
+
+  <!-- ✅ ページネーション -->
+  {% include "pagination.html" %}
+
+{% endblock %}

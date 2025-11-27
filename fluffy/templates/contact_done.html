@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}送信完了{% endblock %}
+
+{% block contents %}
+<div class="container mt-5 text-center">
+
+  <h2 class="mb-4">お問い合わせありがとうございました！</h2>
+
+  <p class="mb-4">
+    メッセージは正常に送信されました。<br>
+    確認のうえ、必要があればご連絡いたします。
+  </p>
+
+  <a href="{% url 'fluffy:index' %}" class="btn btn-primary">
+    トップページへ戻る
+  </a>
+
+</div>
+{% endblock %}

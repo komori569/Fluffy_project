@@ -1,0 +1,94 @@
+.profile-header {
+    display: flex;
+    padding: 30px;
+    align-items: center;
+}
+
+.profile-icon {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 30px;
+    border: 2px solid #ddd;
+}
+
+.profile-info {
+    max-width: 500px;
+}
+
+.profile-info h2 {
+    font-size: 28px;
+}
+
+.bio {
+    margin-top: 10px;
+    color: #555;
+}
+
+.edit-btn {
+    margin-top: 10px;
+    display: inline-block;
+    padding: 6px 12px;
+    background: #333;
+    color: white;
+    border-radius: 5px;
+    text-decoration: none;
+}
+
+.post-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    padding: 20px;
+}
+
+.grid-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+
+
+
+
+
+/* ✅ マイページ投稿画像サイズを完全に統一 */
+.post-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.grid-img {
+  width: 100%;
+  height: 150px;      /* ← ここが統一サイズ */
+  object-fit: cover; /* ← はみ出た分を自動で切り取り */
+  border-radius: 8px;
+}
+
+
+
+
+
+
+.post-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);  /* 3列固定 */
+    gap: 12px;
+}
+
+.post-box {
+    width: 100%;
+    aspect-ratio: 1 / 1;   /* ✅ 正方形に固定 */
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.grid-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;    /* ✅ 中央トリミング */
+    display: block;
+}
